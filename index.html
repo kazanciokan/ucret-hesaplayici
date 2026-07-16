@@ -194,6 +194,45 @@
             font-size: 16px;
         }
 
+        .payment-comparison {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .payment-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            padding: 13px 11px;
+        }
+
+        .payment-card-title {
+            min-height: 38px;
+            font-size: 13px;
+            font-weight: 700;
+            line-height: 1.35;
+            opacity: 0.95;
+        }
+
+        .payment-card-value {
+            display: block;
+            margin-top: 7px;
+            font-size: 24px;
+            font-weight: 850;
+            color: #fff;
+        }
+
+        .payment-card-note {
+            display: block;
+            margin-top: 6px;
+            min-height: 32px;
+            font-size: 11px;
+            line-height: 1.4;
+            color: #d6e2ee;
+        }
+
         .oran-box {
             font-size: 13px;
             margin-top: 12px;
@@ -221,8 +260,9 @@
         @media (max-width: 560px) {
             body { padding: 12px; }
             .container { padding: 22px 16px; }
-            .term-fees { grid-template-columns: 1fr; }
+            .term-fees, .payment-comparison { grid-template-columns: 1fr; }
             .result-price { font-size: 29px; }
+            .payment-card-title, .payment-card-note { min-height: 0; }
         }
     </style>
 </head>
@@ -254,12 +294,12 @@
     </div>
 
     <div class="form-group">
-        <label for="ogrenimYili">Hesaplanacak Öğrenim Yılı:</label>
-        <select id="ogrenimYili" onchange="hesapla()" disabled>
-            <option value="kayit">Kayıt yılı</option>
-            <option value="diger">Kayıt yılı dışındaki diğer yıllar</option>
+        <label for="odemeTercihi">Ödeme Tercihi:</label>
+        <select id="odemeTercihi" onchange="hesapla()" disabled>
+            <option value="donemlik">Güz ve bahar dönemlerinde ayrı ayrı ödemek istiyorum</option>
+            <option value="pesin">Tüm yıllık ücreti peşin ödemek istiyorum</option>
         </select>
-        <div class="field-note" id="ogrenimYiliNotu">Önce bir bölüm / program seçiniz.</div>
+        <div class="field-note" id="odemeTercihiNotu">Önce bir bölüm / program seçiniz.</div>
     </div>
 
     <div class="form-group hidden" id="tipAsamaGrubu">
@@ -316,12 +356,31 @@
         </div>
 
         <div class="base-fee">Tam yıllık öğrenim ücreti: <strong id="tabanUcretSonuc">0 TL</strong></div>
-        <div class="result-title">Ödenecek Net Tutar (Yıllık Toplam)</div>
-        <div class="result-price" id="toplamSonuc">0 TL</div>
 
-        <div class="term-fees">
-            <div class="term-fee-item">Güz Dönemi Ödenecek Miktar:<span id="donem1Sonuc">0 TL</span></div>
-            <div class="term-fee-item">Bahar Dönemi Ödenecek Miktar:<span id="donem2Sonuc">0 TL</span></div>
+        <div id="donemlikSonucAlani">
+            <div class="result-title">Ödenecek Net Tutar (Yıllık Toplam)</div>
+            <div class="result-price" id="toplamSonuc">0 TL</div>
+
+            <div class="term-fees">
+                <div class="term-fee-item">Güz Dönemi Ödenecek Miktar:<span id="donem1Sonuc">0 TL</span></div>
+                <div class="term-fee-item">Bahar Dönemi Ödenecek Miktar:<span id="donem2Sonuc">0 TL</span></div>
+            </div>
+        </div>
+
+        <div id="pesinSonucAlani" class="hidden">
+            <div class="result-title">Peşin Ödeme Sonuçları</div>
+            <div class="payment-comparison">
+                <div class="payment-card">
+                    <div class="payment-card-title">Kayıt Yılında Peşin Ödenecek Toplam</div>
+                    <span class="payment-card-value" id="kayitYiliPesinSonuc">0 TL</span>
+                    <span class="payment-card-note">Kayıt yılında ek peşin ödeme indirimi uygulanmaz.</span>
+                </div>
+                <div class="payment-card">
+                    <div class="payment-card-title">Diğer Yıllarda Peşin Ödenecek Toplam</div>
+                    <span class="payment-card-value" id="digerYillarPesinSonuc">0 TL</span>
+                    <span class="payment-card-note" id="digerYillarPesinNotu">Program türüne göre peşin ödeme indirimi uygulanır.</span>
+                </div>
+            </div>
         </div>
 
         <div class="oran-box" id="uygulananOranKutusu">Hesaplama için fakülte, program ve kontenjan türünü seçiniz.</div>
@@ -330,8 +389,8 @@
     <div class="info-note">
         <p>* Ücretler 2026–2027 eğitim ve öğretim yılı için KDV dâhil tutarlardır.</p>
         <p>* Tam burs hariç, birden fazla statüdeki indirimlerin toplamı %75’i geçemez.</p>
-        <p>* Kayıt yılı dışındaki diğer yıllarda önlisans programlarına %2, lisans programlarına %6, Tıp Fakültesi programlarına %10 ek indirim uygulanır.</p>
-        <p>* Öğrenim ücretinin yarısı kesin kayıt/güz dönemi kayıt yenileme sırasında, diğer yarısı bahar yarıyılı başında ödenir.</p>
+        <p>* Peşin ödeme indirimi kayıt yılında uygulanmaz. Kayıt yılı dışındaki diğer yıllarda tüm yıllık ücret peşin ödendiğinde önlisans programlarına %2, lisans programlarına %6, Tıp Fakültesi programlarına %10 indirim uygulanır.</p>
+        <p>* Dönemlik ödeme tercihinde öğrenim ücretinin yarısı kesin kayıt/güz dönemi kayıt yenileme sırasında, diğer yarısı bahar yarıyılı başında ödenir.</p>
         <p>* İngilizce hazırlık sınıfı yıllık 1.050.000 TL’dir. Hazırlık okuyacak Tıp öğrencisi için güz dönemi 625.000 TL, bahar dönemi 425.000 TL esas alınır.</p>
         <p>* Hesaplama bilgilendirme amaçlıdır. Kesin ücret ve indirim koşullarında Üniversitenin resmî duyuruları geçerlidir.</p>
     </div>
@@ -685,9 +744,9 @@ function guncelleBolumler() {
     bolumSelect.innerHTML = "";
     bursSelect.innerHTML = '<option value="">-- Önce Bölüm Seçiniz --</option>';
     bursSelect.disabled = true;
-    document.getElementById("ogrenimYili").value = "kayit";
-    document.getElementById("ogrenimYili").disabled = true;
-    ogrenimYiliAlaniniGuncelle(null);
+    document.getElementById("odemeTercihi").value = "donemlik";
+    document.getElementById("odemeTercihi").disabled = true;
+    odemeTercihiAlaniniGuncelle(null);
     tipAsamaAlaniniGuncelle(null);
 
     if (!fakulteAnahtari) {
@@ -717,9 +776,9 @@ function guncelleBurslar() {
     if (bolumIndexi === "") {
         bursSelect.innerHTML = '<option value="">-- Önce Bölüm Seçiniz --</option>';
         bursSelect.disabled = true;
-        document.getElementById("ogrenimYili").value = "kayit";
-        document.getElementById("ogrenimYili").disabled = true;
-        ogrenimYiliAlaniniGuncelle(null);
+        document.getElementById("odemeTercihi").value = "donemlik";
+        document.getElementById("odemeTercihi").disabled = true;
+        odemeTercihiAlaniniGuncelle(null);
         tipAsamaAlaniniGuncelle(null);
         sifirlaSonuc();
         return;
@@ -733,9 +792,9 @@ function guncelleBurslar() {
         bursSelect.appendChild(new Option(burs.tip, String(burs.oran)));
     });
 
-    document.getElementById("ogrenimYili").value = "kayit";
-    document.getElementById("ogrenimYili").disabled = false;
-    ogrenimYiliAlaniniGuncelle(fakulteAnahtari);
+    document.getElementById("odemeTercihi").value = "donemlik";
+    document.getElementById("odemeTercihi").disabled = false;
+    odemeTercihiAlaniniGuncelle(fakulteAnahtari);
     tipAsamaAlaniniGuncelle(secilenBolum);
     sifirlaSonuc();
 }
@@ -752,8 +811,8 @@ function programTuruIndirimBilgisi(fakulteAnahtari) {
     return { tur: "Lisans", oran: 6 };
 }
 
-function ogrenimYiliAlaniniGuncelle(fakulteAnahtari) {
-    const notAlani = document.getElementById("ogrenimYiliNotu");
+function odemeTercihiAlaniniGuncelle(fakulteAnahtari) {
+    const notAlani = document.getElementById("odemeTercihiNotu");
 
     if (!fakulteAnahtari) {
         notAlani.innerText = "Önce bir bölüm / program seçiniz.";
@@ -761,12 +820,11 @@ function ogrenimYiliAlaniniGuncelle(fakulteAnahtari) {
     }
 
     const bilgi = programTuruIndirimBilgisi(fakulteAnahtari);
-    notAlani.innerHTML = `<strong>${bilgi.tur}</strong> programlarında kayıt yılı dışındaki diğer yıllar için %${bilgi.oran} indirim uygulanır.`;
+    notAlani.innerHTML = `Tüm yıllık ücret peşin ödenirse kayıt yılında ek indirim uygulanmaz. Diğer yıllarda <strong>${bilgi.tur}</strong> programları için net ücret üzerinden %${bilgi.oran} peşin ödeme indirimi uygulanır.`;
 }
 
-function digerYilIndirimOrani(fakulteAnahtari) {
-    const kayitYiliDisiMi = document.getElementById("ogrenimYili").value === "diger";
-    return kayitYiliDisiMi ? programTuruIndirimBilgisi(fakulteAnahtari).oran : 0;
+function pesinOdemeIndirimOrani(fakulteAnahtari) {
+    return programTuruIndirimBilgisi(fakulteAnahtari).oran;
 }
 
 function tipAsamaAlaniniGuncelle(secilenBolum) {
@@ -789,6 +847,11 @@ function sifirlaSonuc() {
     document.getElementById("toplamSonuc").innerText = "0 TL";
     document.getElementById("donem1Sonuc").innerText = "0 TL";
     document.getElementById("donem2Sonuc").innerText = "0 TL";
+    document.getElementById("kayitYiliPesinSonuc").innerText = "0 TL";
+    document.getElementById("digerYillarPesinSonuc").innerText = "0 TL";
+    document.getElementById("digerYillarPesinNotu").innerText = "Program türüne göre peşin ödeme indirimi uygulanır.";
+    document.getElementById("donemlikSonucAlani").classList.remove("hidden");
+    document.getElementById("pesinSonucAlani").classList.add("hidden");
     document.getElementById("uygulananOranKutusu").innerText = "Hesaplama için fakülte, program ve kontenjan türünü seçiniz.";
 }
 
@@ -831,47 +894,57 @@ function hesapla() {
     const secilenBolum = sistemVeritabani[fakulteAnahtari].bolumler[Number(bolumIndexi)];
     const yksBursOrani = Number(bursDegeri);
     const bazUcretler = donemBazUcretleriniBul(secilenBolum);
-
-    const yilaBagliIndirimOrani = digerYilIndirimOrani(fakulteAnahtari);
+    const ekIndirimToplami = secilenEkIndirimToplami();
 
     const secilenToplamOran = yksBursOrani === 100
         ? 100
-        : yksBursOrani + secilenEkIndirimToplami() + yilaBagliIndirimOrani;
+        : yksBursOrani + ekIndirimToplami;
 
     const uygulananOran = yksBursOrani === 100
         ? 100
         : Math.min(secilenToplamOran, 75);
 
-    const odemeCarpani = 1 - uygulananOran / 100;
-    const guzUcreti = bazUcretler.guz * odemeCarpani;
-    const baharUcreti = bazUcretler.bahar * odemeCarpani;
+    const bursluOdemeCarpani = 1 - uygulananOran / 100;
+    const guzUcreti = bazUcretler.guz * bursluOdemeCarpani;
+    const baharUcreti = bazUcretler.bahar * bursluOdemeCarpani;
     const yillikNetUcret = guzUcreti + baharUcreti;
+
+    const odemeTercihi = document.getElementById("odemeTercihi").value;
+    const pesinIndirimOrani = pesinOdemeIndirimOrani(fakulteAnahtari);
+    const kayitYiliPesinUcreti = yillikNetUcret;
+    const digerYillarPesinUcreti = yillikNetUcret * (1 - pesinIndirimOrani / 100);
 
     document.getElementById("toplamBursSonuc").innerText = `%${uygulananOran}`;
     document.getElementById("tabanUcretSonuc").innerText = paraYaz(bazUcretler.yillik);
     document.getElementById("toplamSonuc").innerText = paraYaz(yillikNetUcret);
     document.getElementById("donem1Sonuc").innerText = paraYaz(guzUcreti);
     document.getElementById("donem2Sonuc").innerText = paraYaz(baharUcreti);
+    document.getElementById("kayitYiliPesinSonuc").innerText = paraYaz(kayitYiliPesinUcreti);
+    document.getElementById("digerYillarPesinSonuc").innerText = paraYaz(digerYillarPesinUcreti);
+
+    const programBilgisi = programTuruIndirimBilgisi(fakulteAnahtari);
+    document.getElementById("digerYillarPesinNotu").innerText = `%${pesinIndirimOrani} peşin ödeme indirimi net ücret üzerinden uygulanmıştır (${programBilgisi.tur}).`;
+
+    const donemlikAlan = document.getElementById("donemlikSonucAlani");
+    const pesinAlan = document.getElementById("pesinSonucAlani");
+    donemlikAlan.classList.toggle("hidden", odemeTercihi === "pesin");
+    pesinAlan.classList.toggle("hidden", odemeTercihi !== "pesin");
 
     let aciklama = `${bazUcretler.aciklama}. YKS kontenjan bursu: %${yksBursOrani}.`;
 
-    const kayitYiliDisiMi = document.getElementById("ogrenimYili").value === "diger";
-    const yilIndirimBilgisi = programTuruIndirimBilgisi(fakulteAnahtari);
-
     if (yksBursOrani === 100) {
-        aciklama += " Tam burs nedeniyle ek indirimler ayrıca uygulanmamıştır.";
+        aciklama += " Tam burs nedeniyle ek kurumsal ve peşin ödeme indirimleri ayrıca uygulanmamıştır.";
     } else {
-        const ekIndirim = secilenEkIndirimToplami();
-        aciklama += ` Seçilen tercih/kurumsal indirimler: %${ekIndirim}.`;
-
-        if (kayitYiliDisiMi) {
-            aciklama += ` Kayıt yılı dışındaki yıllar indirimi (${yilIndirimBilgisi.tur}): %${yilaBagliIndirimOrani}.`;
-        } else {
-            aciklama += " Kayıt yılında yıllara bağlı ek indirim uygulanmaz.";
-        }
+        aciklama += ` Seçilen tercih/kurumsal indirimler: %${ekIndirimToplami}.`;
 
         if (secilenToplamOran > 75) {
-            aciklama += ' <span class="oran-uyari">Toplam oran %75 üst sınırına çekilmiştir.</span>';
+            aciklama += ' <span class="oran-uyari">Toplam burs/kurumsal indirim oranı %75 üst sınırına çekilmiştir.</span>';
+        }
+
+        if (odemeTercihi === "pesin") {
+            aciklama += ` Kayıt yılında peşin ödeme için ayrıca indirim uygulanmaz. Diğer yıllarda tüm yıllık ücret peşin ödendiğinde net tutar üzerinden %${pesinIndirimOrani} indirim uygulanır.`;
+        } else {
+            aciklama += " Dönemlik ödeme seçildiği için güz ve bahar tutarları ayrı gösterilmiştir.";
         }
     }
 
