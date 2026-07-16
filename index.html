@@ -3,89 +3,235 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ufuk Üniversitesi Otomatik Ücret Hesaplayıcı</title>
+    <meta name="description" content="Ufuk Üniversitesi 2026-2027 aday öğrenci öğrenim ücreti hesaplayıcısı">
+    <title>Ufuk Üniversitesi 2026-2027 Ücret Hesaplayıcı</title>
     <style>
         :root {
             --primary-color: #003366;
+            --primary-light: #0b4f82;
             --secondary-color: #f4f6f9;
-            --text-color: #333;
+            --text-color: #263238;
+            --muted-color: #667085;
             --accent-color: #27ae60;
+            --warning-color: #ffb4b4;
             --border-color: #cbd5e1;
         }
+
+        * { box-sizing: border-box; }
+
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
             background-color: #eef2f7;
             color: var(--text-color);
             margin: 0;
-            padding: 20px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
+            padding: 24px 16px;
             min-height: 100vh;
         }
+
         .container {
             background: #ffffff;
             padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 8px 24px rgba(0,0,0,0.1);
-            max-width: 600px;
-            width: 100%;
+            border-radius: 14px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            max-width: 680px;
+            margin: 0 auto;
         }
-        h2 { color: var(--primary-color); text-align: center; margin-top: 0; margin-bottom: 5px; font-size: 24px; }
-        .subtitle { text-align: center; color: #718096; font-size: 14px; margin-bottom: 25px; font-weight: 500; }
+
+        h1 {
+            color: var(--primary-color);
+            text-align: center;
+            margin: 0 0 5px;
+            font-size: 25px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--muted-color);
+            font-size: 14px;
+            margin-bottom: 25px;
+            font-weight: 600;
+        }
+
         .form-group { margin-bottom: 20px; }
-        label { display: block; margin-bottom: 8px; font-weight: 600; color: #4a5568; }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 650;
+            color: #475467;
+        }
+
         select {
             width: 100%;
             padding: 12px;
             border: 1px solid var(--border-color);
-            border-radius: 6px;
+            border-radius: 7px;
             background-color: #fff;
             font-size: 15px;
             color: var(--text-color);
             outline: none;
-            box-sizing: border-box;
         }
-        .indirimler-paneli { background: var(--secondary-color); padding: 15px; border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 15px; }
-        .baslik { font-weight: bold; color: var(--primary-color); margin-bottom: 10px; font-size: 15px; border-bottom: 1px solid var(--border-color); padding-bottom: 5px; }
-        .checkbox-row { display: flex; align-items: center; margin-bottom: 10px; }
-        .checkbox-row input { width: 18px; height: 18px; margin-right: 12px; cursor: pointer; }
-        .checkbox-row label { margin-bottom: 0; cursor: pointer; font-size: 14px; font-weight: 500; }
-        .result-box { margin-top: 25px; background: var(--primary-color); color: #fff; padding: 20px; border-radius: 8px; text-align: center; }
+
+        select:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(11, 79, 130, 0.12);
+        }
+
+        select:disabled { background-color: #f8fafc; color: #98a2b3; }
+
+        .field-note {
+            margin-top: 7px;
+            color: var(--muted-color);
+            font-size: 12px;
+            line-height: 1.45;
+        }
+
+        .field-note strong { color: var(--primary-color); }
+
+        .hidden { display: none; }
+
+        .indirimler-paneli {
+            background: var(--secondary-color);
+            padding: 16px;
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+            margin-top: 8px;
+        }
+
+        .baslik {
+            font-weight: 750;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            font-size: 15px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 7px;
+        }
+
+        .checkbox-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 11px;
+        }
+
+        .checkbox-row:last-child { margin-bottom: 0; }
+
+        .checkbox-row input {
+            width: 18px;
+            height: 18px;
+            margin: 1px 12px 0 0;
+            cursor: pointer;
+            flex: 0 0 auto;
+        }
+
+        .checkbox-row label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.35;
+        }
+
+        .result-box {
+            margin-top: 25px;
+            background: linear-gradient(145deg, var(--primary-color), #06284a);
+            color: #fff;
+            padding: 21px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
         .burs-summary {
-            background: rgba(255,255,255,0.12);
-            border: 1px solid rgba(255,255,255,0.28);
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.28);
             border-radius: 8px;
             padding: 12px 15px;
             margin-bottom: 16px;
         }
-        .burs-summary-label { font-size: 13px; font-weight: 600; opacity: 0.92; }
-        .burs-summary-value { font-size: 28px; font-weight: 800; margin-top: 3px; color: #ffffff; }
-        .result-title { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; opacity: 0.9; }
-        .result-price { font-size: 32px; font-weight: bold; }
+
+        .burs-summary-label { font-size: 13px; font-weight: 650; opacity: 0.95; }
+        .burs-summary-value { font-size: 29px; font-weight: 800; margin-top: 3px; }
+
+        .base-fee {
+            font-size: 13px;
+            color: #d9e5f0;
+            margin-bottom: 13px;
+        }
+
+        .base-fee strong { color: #fff; }
+
+        .result-title {
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+            opacity: 0.92;
+        }
+
+        .result-price { font-size: 33px; font-weight: 800; }
+
         .term-fees {
-            margin-top: 10px;
-            padding-top: 10px;
-            border-top: 1px solid rgba(255,255,255,0.25);
-            display: flex;
-            justify-content: center;
-            gap: 18px;
-            flex-wrap: wrap;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(255, 255, 255, 0.25);
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
             font-size: 14px;
             font-weight: 600;
         }
-        .term-fee-item span { font-weight: bold; color: #ffffff; }
-        .oran-box { font-size: 14px; margin-top: 8px; color: #a0aec0; }
-        .oran-uyari { color: #fc8181; font-weight: bold; }
-        .info-note { font-size: 12px; color: #718096; margin-top: 15px; text-align: center; line-height: 1.4; }
+
+        .term-fee-item {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 7px;
+            padding: 10px;
+        }
+
+        .term-fee-item span {
+            display: block;
+            font-weight: 800;
+            color: #ffffff;
+            margin-top: 4px;
+            font-size: 16px;
+        }
+
+        .oran-box {
+            font-size: 13px;
+            margin-top: 12px;
+            color: #d6e2ee;
+            line-height: 1.4;
+        }
+
+        .oran-uyari { color: var(--warning-color); font-weight: 750; }
+
+        .info-note {
+            font-size: 12px;
+            color: var(--muted-color);
+            margin-top: 16px;
+            text-align: left;
+            line-height: 1.55;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 13px 15px;
+        }
+
+        .info-note p { margin: 0 0 6px; }
+        .info-note p:last-child { margin-bottom: 0; }
+
+        @media (max-width: 560px) {
+            body { padding: 12px; }
+            .container { padding: 22px 16px; }
+            .term-fees { grid-template-columns: 1fr; }
+            .result-price { font-size: 29px; }
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h2>Ufuk Üniversitesi</h2>
-    <div class="subtitle">Aday Öğrenci Ücret Hesaplayıcı</div>
-    
+<main class="container">
+    <h1>Ufuk Üniversitesi</h1>
+    <div class="subtitle">2026–2027 Aday Öğrenci Ücret Hesaplayıcı</div>
+
     <div class="form-group">
         <label for="fakulte">Fakülte / Yüksekokul Seçiniz:</label>
         <select id="fakulte" onchange="guncelleBolumler()">
@@ -107,153 +253,444 @@
         </select>
     </div>
 
-    <div class="indirimler-paneli">
-        <div class="baslik">YKS Tercih ve Kurumsal İndirimler</div>
+    <div class="form-group">
+        <label for="ogrenimYili">Hesaplanacak Öğrenim Yılı:</label>
+        <select id="ogrenimYili" onchange="hesapla()" disabled>
+            <option value="kayit">Kayıt yılı</option>
+            <option value="diger">Kayıt yılı dışındaki diğer yıllar</option>
+        </select>
+        <div class="field-note" id="ogrenimYiliNotu">Önce bir bölüm / program seçiniz.</div>
+    </div>
+
+    <div class="form-group hidden" id="tipAsamaGrubu">
+        <label for="tipAsama">Tıp Fakültesi İçin Hesaplanacak Öğretim Aşaması:</label>
+        <select id="tipAsama" onchange="hesapla()">
+            <option value="program">Program sınıfı (yıllık 1.250.000 TL)</option>
+            <option value="hazirlik">İngilizce hazırlık sınıfı (yıllık 1.050.000 TL)</option>
+        </select>
+    </div>
+
+    <section class="indirimler-paneli" aria-labelledby="indirimBaslik">
+        <div class="baslik" id="indirimBaslik">Tercih ve Kurumsal İndirimler</div>
+
         <div class="checkbox-row">
-            <input type="checkbox" class="yks-indirim" value="10" id="ind_tercih" onchange="hesapla()">
+            <input type="checkbox" class="ek-indirim" value="10" id="ind_tercih" onchange="hesapla()">
             <label for="ind_tercih">Tercih İndirimi (%10)</label>
         </div>
+
         <div class="checkbox-row">
-            <input type="checkbox" class="yks-indirim" value="50" id="ind_personel" onchange="hesapla()">
-            <label for="ind_personel">Personel / Kurucu Vakıf Çocuğu İndirimi (%50)</label>
+            <input type="checkbox" class="ek-indirim" value="50" id="ind_personel" onchange="hesapla()">
+            <label for="ind_personel">Personel Çocuğu İndirimi (%50)</label>
         </div>
+
         <div class="checkbox-row">
-            <input type="checkbox" class="yks-indirim" value="10" id="ind_engelli" onchange="hesapla()">
+            <input type="checkbox" class="ek-indirim" value="10" id="ind_engelli" onchange="hesapla()">
             <label for="ind_engelli">Engelli Öğrenci İndirimi (%40 ve üzeri engel) (%10)</label>
         </div>
+
         <div class="checkbox-row">
-            <input type="checkbox" class="yks-indirim" value="10" id="ind_kardes" onchange="hesapla()">
+            <input type="checkbox" class="ek-indirim" value="10" id="ind_kardes" onchange="hesapla()">
             <label for="ind_kardes">Kardeş İndirimi (%10)</label>
         </div>
+
         <div class="checkbox-row">
-            <input type="checkbox" class="yks-indirim" value="10" id="ind_olimpiyat" onchange="hesapla()">
-            <label for="ind_olimpiyat">Bilim Olimpiyatı / Proje Derecesi (%10)</label>
-        </div>
-        <div class="checkbox-row">
-            <input type="checkbox" class="yks-indirim" value="10" id="ind_sporcu" onchange="hesapla()">
-            <label for="ind_sporcu">Milli Sporcu / Spor Başarı İndirimi (%10)</label>
+            <input type="checkbox" class="ek-indirim" value="10" id="ind_olimpiyat" onchange="hesapla()">
+            <label for="ind_olimpiyat">Bilim Olimpiyatı / Proje Yarışması Derecesi İndirimi (%10)</label>
         </div>
 
-        <div class="baslik" style="margin-top:15px;">Ödeme Şekli Tercihi</div>
         <div class="checkbox-row">
-            <input type="checkbox" id="pesin_odeme" onchange="hesapla()">
-            <label for="pesin_odeme">Yıllık Öğrenim Ücretini Peşin Ödemek İstiyorum (Bahar dönemine %5 indirim)</label>
+            <input type="checkbox" class="ek-indirim" value="10" id="ind_milli_sporcu" onchange="hesapla()">
+            <label for="ind_milli_sporcu">Milli Sporcu İndirimi (%10)</label>
         </div>
-    </div>
 
-    <div class="result-box">
+        <div class="checkbox-row">
+            <input type="checkbox" class="ek-indirim" value="10" id="ind_sporda_basari" onchange="hesapla()">
+            <label for="ind_sporda_basari">Sporda Başarı İndirimi (%10)</label>
+        </div>
+    </section>
+
+    <section class="result-box" aria-live="polite">
         <div class="burs-summary">
-            <div class="burs-summary-label">Toplam Hak Kazanılan Burs / İndirim Oranı</div>
+            <div class="burs-summary-label">Uygulanan Toplam Burs / İndirim Oranı</div>
             <div class="burs-summary-value" id="toplamBursSonuc">%0</div>
         </div>
+
+        <div class="base-fee">Tam yıllık öğrenim ücreti: <strong id="tabanUcretSonuc">0 TL</strong></div>
         <div class="result-title">Ödenecek Net Tutar (Yıllık Toplam)</div>
         <div class="result-price" id="toplamSonuc">0 TL</div>
-        <div class="term-fees" id="donemSonucSatiri">
-            <div class="term-fee-item">1. Dönem Ödenecek Miktar: <span id="donem1Sonuc">0 TL</span></div>
-            <div class="term-fee-item">2. Dönem Ödenecek Miktar: <span id="donem2Sonuc">0 TL</span></div>
+
+        <div class="term-fees">
+            <div class="term-fee-item">Güz Dönemi Ödenecek Miktar:<span id="donem1Sonuc">0 TL</span></div>
+            <div class="term-fee-item">Bahar Dönemi Ödenecek Miktar:<span id="donem2Sonuc">0 TL</span></div>
         </div>
-        <div class="oran-box" id="uygulananOranKutusu">Uygulanan Kurumsal İndirim Oranı: %0</div>
-    </div>
+
+        <div class="oran-box" id="uygulananOranKutusu">Hesaplama için fakülte, program ve kontenjan türünü seçiniz.</div>
+    </section>
 
     <div class="info-note">
-        * %100 Tam Burs hariç, birden fazla statüde indirim oranları toplamı %75'i geçemez (Yönerge Madde 14).<br>
-        * Peşin ödeme indirimi, %75 kurumsal üst sınır uygulandıktan sonra net tutar üzerinden bahar dönemine yansıtılır.
+        <p>* Ücretler 2026–2027 eğitim ve öğretim yılı için KDV dâhil tutarlardır.</p>
+        <p>* Tam burs hariç, birden fazla statüdeki indirimlerin toplamı %75’i geçemez.</p>
+        <p>* Kayıt yılı dışındaki diğer yıllarda önlisans programlarına %2, lisans programlarına %6, Tıp Fakültesi programlarına %10 ek indirim uygulanır.</p>
+        <p>* Öğrenim ücretinin yarısı kesin kayıt/güz dönemi kayıt yenileme sırasında, diğer yarısı bahar yarıyılı başında ödenir.</p>
+        <p>* İngilizce hazırlık sınıfı yıllık 1.050.000 TL’dir. Hazırlık okuyacak Tıp öğrencisi için güz dönemi 625.000 TL, bahar dönemi 425.000 TL esas alınır.</p>
+        <p>* Hesaplama bilgilendirme amaçlıdır. Kesin ücret ve indirim koşullarında Üniversitenin resmî duyuruları geçerlidir.</p>
     </div>
-</div>
+</main>
 
 <script>
-// SENİN İÇİN OLUŞTURDUĞUM SANAL EXCEL TABLOSU (ucretler.xlsx veritabanı)
 const UCRETLER_EXCEL_DATA = [
-    // Meslek Yüksekokulu
-    { fakulte_id: "myo", fakulte_adi: "Meslek Yüksekokulu", bolum_adi: "Bilgisayar Programcılığı", taban_ucret: 470000, burs_oranlari: "100,50" },
-    { fakulte_id: "myo", fakulte_adi: "Meslek Yüksekokulu", bolum_adi: "Bilgisayar Teknolojisi", taban_ucret: 470000, burs_oranlari: "100,50" },
-    { fakulte_id: "myo", fakulte_adi: "Meslek Yüksekokulu", bolum_adi: "Bilişim Güvenliği Teknolojisi", taban_ucret: 470000, burs_oranlari: "100,50" },
-    { fakulte_id: "myo", fakulte_adi: "Meslek Yüksekokulu", bolum_adi: "İşletme Yönetimi", taban_ucret: 470000, burs_oranlari: "100,50" },
-    { fakulte_id: "myo", fakulte_adi: "Meslek Yüksekokulu", bolum_adi: "Mahkeme Büro Hizmetleri", taban_ucret: 470000, burs_oranlari: "100,50" },
-    { fakulte_id: "myo", fakulte_adi: "Meslek Yüksekokulu", bolum_adi: "Muhasebe ve Vergi Uygulamaları", taban_ucret: 470000, burs_oranlari: "100,50" },
-    { fakulte_id: "myo", fakulte_adi: "Meslek Yüksekokulu", bolum_adi: "Sağlık Kurumları İşletmeciliği", taban_ucret: 470000, burs_oranlari: "100,50" },
-    
-    // Sağlık Hizmetleri Meslek Yüksekokulu
-    { fakulte_id: "shmyo", fakulte_adi: "Sağlık Hizmetleri Meslek Yüksekokulu", bolum_adi: "Ameliyathane Hizmetleri", taban_ucret: 470000, burs_oranlari: "0,100,50" },
-    { fakulte_id: "shmyo", fakulte_adi: "Sağlık Hizmetleri Meslek Yüksekokulu", bolum_adi: "Anestezi", taban_ucret: 470000, burs_oranlari: "0,100,25" },
-    { fakulte_id: "shmyo", fakulte_adi: "Sağlık Hizmetleri Meslek Yüksekokulu", bolum_adi: "Elektronörofizyoloji", taban_ucret: 470000, burs_oranlari: "0,100,50" },
-    { fakulte_id: "shmyo", fakulte_adi: "Sağlık Hizmetleri Meslek Yüksekokulu", bolum_adi: "Fizyoterapi", taban_ucret: 470000, burs_oranlari: "0,100,25" },
-    { fakulte_id: "shmyo", fakulte_adi: "Sağlık Hizmetleri Meslek Yüksekokulu", bolum_adi: "İlk ve Acil Yardım", taban_ucret: 470000, burs_oranlari: "0,100,25" },
-    { fakulte_id: "shmyo", fakulte_adi: "Sağlık Hizmetleri Meslek Yüksekokulu", bolum_adi: "Patoloji Laboratuvar Teknikleri", taban_ucret: 470000, burs_oranlari: "0,100,50" },
-    { fakulte_id: "shmyo", fakulte_adi: "Sağlık Hizmetleri Meslek Yüksekokulu", bolum_adi: "Tıbbi Görüntüleme Teknikleri", taban_ucret: 470000, burs_oranlari: "0,100,25" },
-    { fakulte_id: "shmyo", fakulte_adi: "Sağlık Hizmetleri Meslek Yüksekokulu", bolum_adi: "Tıbbi Laboratuvar Teknikleri", taban_ucret: 470000, burs_oranlari: "0,100,50" },
-
-    // Eğitim Fakültesi
-    { fakulte_id: "egitim", fakulte_adi: "Eğitim Fakültesi", bolum_adi: "İngilizce Öğretmenliği", taban_ucret: 750000, burs_oranlari: "100,25" },
-    { fakulte_id: "egitim", fakulte_adi: "Eğitim Fakültesi", bolum_adi: "Rehberlik ve Psikolojik Danışmanlık", taban_ucret: 750000, burs_oranlari: "100,50" },
-
-    // Fen Edebiyat Fakültesi
-    { fakulte_id: "fenedebiyat", fakulte_adi: "Fen Edebiyat Fakültesi", bolum_adi: "Psikoloji", taban_ucret: 750000, burs_oranlari: "0,100,50" },
-
-    // Hemşirelik Yüksekokulu
-    { fakulte_id: "hemsirelik", fakulte_adi: "Hemşirelik Yüksekokulu", bolum_adi: "Hemşirelik Yüksekokulu", taban_ucret: 690000, burs_oranlari: "0,100,50" },
-
-    // Hukuk Fakültesi
-    { fakulte_id: "hukuk", fakulte_adi: "Hukuk Fakültesi", bolum_adi: "Hukuk Fakültesi", taban_ucret: 750000, burs_oranlari: "100,50" },
-
-    // İktisadi ve İdari Bilimler Fakültesi
-    { fakulte_id: "iibf", fakulte_adi: "İktisadi ve İdari Bilimler Fakültesi", bolum_adi: "İşletme", taban_ucret: 700000, burs_oranlari: "0,100,50" },
-    { fakulte_id: "iibf", fakulte_adi: "İktisadi ve İdari Bilimler Fakültesi", bolum_adi: "Siyaset Bilimi ve Uluslararası İlişkiler", taban_ucret: 700000, burs_oranlari: "0,100,50" },
-    { fakulte_id: "iibf", fakulte_adi: "İktisadi ve İdari Bilimler Fakültesi", bolum_adi: "Uluslararası Ticaret ve Finansman", taban_ucret: 700000, burs_oranlari: "0,100,50" },
-    { fakulte_id: "iibf", fakulte_adi: "İktisadi ve İdari Bilimler Fakültesi", bolum_adi: "Yönetim Bilişim Sistemleri", taban_ucret: 700000, burs_oranlari: "0,100,50" },
-
-    // Mühendislik ve Mimarlık Fakültesi
-    { fakulte_id: "muhendislik", fakulte_adi: "Mühendislik ve Mimarlık Fakültesi", bolum_adi: "Bilgisayar Mühendisliği", taban_ucret: 750000, burs_oranlari: "100,50" },
-
-    // Tıp Fakültesi
-    { fakulte_id: "tip", fakulte_adi: "Tıp Fakültesi", bolum_adi: "Tıp Fakültesi (Türkçe)", taban_ucret: 800000, burs_oranlari: "0,100" },
-    { fakulte_id: "tip", fakulte_adi: "Tıp Fakültesi", bolum_adi: "Tıp Fakültesi (İngilizce)", taban_ucret: 800000, burs_oranlari: "0,100" }
+    {
+        "fakulte_id": "myo",
+        "fakulte_adi": "Meslek Yüksekokulu",
+        "bolum_adi": "Bilgisayar Programcılığı",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "myo",
+        "fakulte_adi": "Meslek Yüksekokulu",
+        "bolum_adi": "Bilgisayar Teknolojisi",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "myo",
+        "fakulte_adi": "Meslek Yüksekokulu",
+        "bolum_adi": "Bilişim Güvenliği Teknolojisi",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "myo",
+        "fakulte_adi": "Meslek Yüksekokulu",
+        "bolum_adi": "İşletme Yönetimi",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "myo",
+        "fakulte_adi": "Meslek Yüksekokulu",
+        "bolum_adi": "Mahkeme Büro Hizmetleri",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "myo",
+        "fakulte_adi": "Meslek Yüksekokulu",
+        "bolum_adi": "Muhasebe ve Vergi Uygulamaları",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "myo",
+        "fakulte_adi": "Meslek Yüksekokulu",
+        "bolum_adi": "Sağlık Kurumları İşletmeciliği",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "shmyo",
+        "fakulte_adi": "Sağlık Hizmetleri Meslek Yüksekokulu",
+        "bolum_adi": "Ameliyathane Hizmetleri",
+        "burs_oranlari": [
+            0,
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "shmyo",
+        "fakulte_adi": "Sağlık Hizmetleri Meslek Yüksekokulu",
+        "bolum_adi": "Anestezi",
+        "burs_oranlari": [
+            0,
+            100,
+            25
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "shmyo",
+        "fakulte_adi": "Sağlık Hizmetleri Meslek Yüksekokulu",
+        "bolum_adi": "Elektronörofizyoloji",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "shmyo",
+        "fakulte_adi": "Sağlık Hizmetleri Meslek Yüksekokulu",
+        "bolum_adi": "Fizyoterapi",
+        "burs_oranlari": [
+            0,
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "shmyo",
+        "fakulte_adi": "Sağlık Hizmetleri Meslek Yüksekokulu",
+        "bolum_adi": "İlk ve Acil Yardım",
+        "burs_oranlari": [
+            0,
+            100,
+            25
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "shmyo",
+        "fakulte_adi": "Sağlık Hizmetleri Meslek Yüksekokulu",
+        "bolum_adi": "Patoloji Laboratuvar Teknikleri",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "shmyo",
+        "fakulte_adi": "Sağlık Hizmetleri Meslek Yüksekokulu",
+        "bolum_adi": "Tıbbi Görüntüleme Teknikleri",
+        "burs_oranlari": [
+            0,
+            100,
+            25
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "shmyo",
+        "fakulte_adi": "Sağlık Hizmetleri Meslek Yüksekokulu",
+        "bolum_adi": "Tıbbi Laboratuvar Teknikleri",
+        "burs_oranlari": [
+            0,
+            100,
+            50
+        ],
+        "taban_ucret": 658000
+    },
+    {
+        "fakulte_id": "egitim",
+        "fakulte_adi": "Eğitim Fakültesi",
+        "bolum_adi": "İngilizce Öğretmenliği (İngilizce)",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "fenedebiyat",
+        "fakulte_adi": "Fen Edebiyat Fakültesi",
+        "bolum_adi": "Psikoloji",
+        "burs_oranlari": [
+            0,
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "hemsirelik",
+        "fakulte_adi": "Hemşirelik Yüksekokulu",
+        "bolum_adi": "Hemşirelik Yüksekokulu",
+        "burs_oranlari": [
+            0,
+            100,
+            50
+        ],
+        "taban_ucret": 966000
+    },
+    {
+        "fakulte_id": "hukuk",
+        "fakulte_adi": "Hukuk Fakültesi",
+        "bolum_adi": "Hukuk Fakültesi",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "iibf",
+        "fakulte_adi": "İktisadi ve İdari Bilimler Fakültesi",
+        "bolum_adi": "İşletme",
+        "burs_oranlari": [
+            0,
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "iibf",
+        "fakulte_adi": "İktisadi ve İdari Bilimler Fakültesi",
+        "bolum_adi": "Siyaset Bilimi ve Uluslararası İlişkiler",
+        "burs_oranlari": [
+            0,
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "iibf",
+        "fakulte_adi": "İktisadi ve İdari Bilimler Fakültesi",
+        "bolum_adi": "Siyaset Bilimi ve Uluslararası İlişkiler (İngilizce)",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "iibf",
+        "fakulte_adi": "İktisadi ve İdari Bilimler Fakültesi",
+        "bolum_adi": "Uluslararası Ticaret ve Finansman",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "iibf",
+        "fakulte_adi": "İktisadi ve İdari Bilimler Fakültesi",
+        "bolum_adi": "Yönetim Bilişim Sistemleri",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "iibf",
+        "fakulte_adi": "İktisadi ve İdari Bilimler Fakültesi",
+        "bolum_adi": "Yönetim Bilişim Sistemleri (İngilizce)",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "muhendislik",
+        "fakulte_adi": "Mühendislik ve Mimarlık Fakültesi",
+        "bolum_adi": "Bilgisayar Mühendisliği",
+        "burs_oranlari": [
+            100,
+            50
+        ],
+        "taban_ucret": 1050000
+    },
+    {
+        "fakulte_id": "tip",
+        "fakulte_adi": "Tıp Fakültesi",
+        "bolum_adi": "Tıp Fakültesi",
+        "burs_oranlari": [
+            0,
+            100
+        ],
+        "taban_ucret": 1250000
+    },
+    {
+        "fakulte_id": "tip",
+        "fakulte_adi": "Tıp Fakültesi",
+        "bolum_adi": "Tıp Fakültesi (İngilizce)",
+        "burs_oranlari": [
+            0,
+            100
+        ],
+        "taban_ucret": 1250000
+    }
 ];
 
-let sistemVeritabanı = {};
+const PARA_FORMATI = new Intl.NumberFormat("tr-TR", {
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0
+});
 
-// SİSTEMİN EXCEL VERİSİNİ OKUMA VE YAPILANDIRMA MOTORU
+let sistemVeritabani = {};
+
+function paraYaz(tutar) {
+    return `${PARA_FORMATI.format(Math.round(tutar))} TL`;
+}
+
+function bursEtiketi(oran) {
+    if (oran === 100) return "%100 Burslu";
+    if (oran === 0) return "Ücretli (%0)";
+    return `%${oran} İndirimli`;
+}
+
 function excelVerisiniOku() {
-    sistemVeritabanı = {};
+    sistemVeritabani = {};
+
     UCRETLER_EXCEL_DATA.forEach(satir => {
-        const f_id = satir.fakulte_id;
-        if (!sistemVeritabanı[f_id]) {
-            sistemVeritabanı[f_id] = {
+        const fakulteId = satir.fakulte_id;
+
+        if (!sistemVeritabani[fakulteId]) {
+            sistemVeritabani[fakulteId] = {
                 ad: satir.fakulte_adi,
                 bolumler: []
             };
         }
-        
-        const bursDizisi = String(satir.burs_oranlari).split(',').map(b => {
-            let text = `%${b} İndirimli`;
-            if(b === "100") text = "%100 Burslu";
-            if(b === "0") text = "Ücretli (%0)";
-            return { tip: text, oran: parseFloat(b) };
-        });
 
-        sistemVeritabanı[f_id].bolumler.push({
+        sistemVeritabani[fakulteId].bolumler.push({
             ad: satir.bolum_adi,
             ucret: satir.taban_ucret,
-            burslar: bursDizisi
+            burslar: satir.burs_oranlari.map(oran => ({
+                tip: bursEtiketi(oran),
+                oran
+            }))
         });
     });
 
     const fakulteSelect = document.getElementById("fakulte");
-    for (const key in sistemVeritabanı) {
-        fakulteSelect.appendChild(new Option(sistemVeritabanı[key].ad, key));
-    }
+    Object.entries(sistemVeritabani).forEach(([anahtar, fakulte]) => {
+        fakulteSelect.appendChild(new Option(fakulte.ad, anahtar));
+    });
 }
 
 function guncelleBolumler() {
-    const f_key = document.getElementById("fakulte").value;
+    const fakulteAnahtari = document.getElementById("fakulte").value;
     const bolumSelect = document.getElementById("bolum");
     const bursSelect = document.getElementById("burs");
 
     bolumSelect.innerHTML = "";
     bursSelect.innerHTML = '<option value="">-- Önce Bölüm Seçiniz --</option>';
     bursSelect.disabled = true;
+    document.getElementById("ogrenimYili").value = "kayit";
+    document.getElementById("ogrenimYili").disabled = true;
+    ogrenimYiliAlaniniGuncelle(null);
+    tipAsamaAlaniniGuncelle(null);
 
-    if (!f_key) {
+    if (!fakulteAnahtari) {
         bolumSelect.innerHTML = '<option value="">-- Önce Fakülte Seçiniz --</option>';
         bolumSelect.disabled = true;
         sifirlaSonuc();
@@ -263,111 +700,185 @@ function guncelleBolumler() {
     bolumSelect.disabled = false;
     bolumSelect.appendChild(new Option("-- Seçiniz --", ""));
 
-    sistemVeritabanı[f_key].bolumler.forEach((bolum, index) => {
-        bolumSelect.appendChild(new Option(bolum.ad, index));
+    sistemVeritabani[fakulteAnahtari].bolumler.forEach((bolum, index) => {
+        bolumSelect.appendChild(new Option(bolum.ad, String(index)));
     });
 
     sifirlaSonuc();
 }
 
 function guncelleBurslar() {
-    const f_key = document.getElementById("fakulte").value;
-    const b_index = document.getElementById("bolum").value;
+    const fakulteAnahtari = document.getElementById("fakulte").value;
+    const bolumIndexi = document.getElementById("bolum").value;
     const bursSelect = document.getElementById("burs");
 
     bursSelect.innerHTML = "";
 
-    if (b_index === "") {
+    if (bolumIndexi === "") {
         bursSelect.innerHTML = '<option value="">-- Önce Bölüm Seçiniz --</option>';
         bursSelect.disabled = true;
+        document.getElementById("ogrenimYili").value = "kayit";
+        document.getElementById("ogrenimYili").disabled = true;
+        ogrenimYiliAlaniniGuncelle(null);
+        tipAsamaAlaniniGuncelle(null);
         sifirlaSonuc();
         return;
     }
 
+    const secilenBolum = sistemVeritabani[fakulteAnahtari].bolumler[Number(bolumIndexi)];
     bursSelect.disabled = false;
     bursSelect.appendChild(new Option("-- Seçiniz --", ""));
 
-    const secilenBolum = sistemVeritabanı[f_key].bolumler[b_index];
     secilenBolum.burslar.forEach(burs => {
-        bursSelect.appendChild(new Option(burs.tip, burs.oran));
+        bursSelect.appendChild(new Option(burs.tip, String(burs.oran)));
     });
 
+    document.getElementById("ogrenimYili").value = "kayit";
+    document.getElementById("ogrenimYili").disabled = false;
+    ogrenimYiliAlaniniGuncelle(fakulteAnahtari);
+    tipAsamaAlaniniGuncelle(secilenBolum);
     sifirlaSonuc();
+}
+
+function programTuruIndirimBilgisi(fakulteAnahtari) {
+    if (["myo", "shmyo"].includes(fakulteAnahtari)) {
+        return { tur: "Önlisans", oran: 2 };
+    }
+
+    if (fakulteAnahtari === "tip") {
+        return { tur: "Tıp Fakültesi", oran: 10 };
+    }
+
+    return { tur: "Lisans", oran: 6 };
+}
+
+function ogrenimYiliAlaniniGuncelle(fakulteAnahtari) {
+    const notAlani = document.getElementById("ogrenimYiliNotu");
+
+    if (!fakulteAnahtari) {
+        notAlani.innerText = "Önce bir bölüm / program seçiniz.";
+        return;
+    }
+
+    const bilgi = programTuruIndirimBilgisi(fakulteAnahtari);
+    notAlani.innerHTML = `<strong>${bilgi.tur}</strong> programlarında kayıt yılı dışındaki diğer yıllar için %${bilgi.oran} indirim uygulanır.`;
+}
+
+function digerYilIndirimOrani(fakulteAnahtari) {
+    const kayitYiliDisiMi = document.getElementById("ogrenimYili").value === "diger";
+    return kayitYiliDisiMi ? programTuruIndirimBilgisi(fakulteAnahtari).oran : 0;
+}
+
+function tipAsamaAlaniniGuncelle(secilenBolum) {
+    const grup = document.getElementById("tipAsamaGrubu");
+    const select = document.getElementById("tipAsama");
+    const tipProgramiMi = Boolean(secilenBolum && secilenBolum.ad.startsWith("Tıp Fakültesi"));
+
+    grup.classList.toggle("hidden", !tipProgramiMi);
+
+    if (tipProgramiMi) {
+        select.value = secilenBolum.ad.includes("İngilizce") ? "hazirlik" : "program";
+    } else {
+        select.value = "program";
+    }
 }
 
 function sifirlaSonuc() {
     document.getElementById("toplamBursSonuc").innerText = "%0";
+    document.getElementById("tabanUcretSonuc").innerText = "0 TL";
     document.getElementById("toplamSonuc").innerText = "0 TL";
     document.getElementById("donem1Sonuc").innerText = "0 TL";
     document.getElementById("donem2Sonuc").innerText = "0 TL";
-    document.getElementById("uygulananOranKutusu").innerHTML = "Uygulanan Kurumsal İndirim Oranı: %0";
+    document.getElementById("uygulananOranKutusu").innerText = "Hesaplama için fakülte, program ve kontenjan türünü seçiniz.";
+}
+
+function secilenEkIndirimToplami() {
+    return Array.from(document.querySelectorAll(".ek-indirim:checked"))
+        .reduce((toplam, kutu) => toplam + Number(kutu.value), 0);
+}
+
+function donemBazUcretleriniBul(secilenBolum) {
+    const tipAsama = document.getElementById("tipAsama").value;
+    const tipProgramiMi = secilenBolum.ad.startsWith("Tıp Fakültesi");
+
+    if (tipProgramiMi && tipAsama === "hazirlik") {
+        return {
+            yillik: 1050000,
+            guz: 625000,
+            bahar: 425000,
+            aciklama: "İngilizce hazırlık sınıfı"
+        };
+    }
+
+    return {
+        yillik: secilenBolum.ucret,
+        guz: secilenBolum.ucret / 2,
+        bahar: secilenBolum.ucret / 2,
+        aciklama: "Program öğrenim ücreti"
+    };
 }
 
 function hesapla() {
-    const f_key = document.getElementById("fakulte").value;
-    const b_index = document.getElementById("bolum").value;
-    const bursSelect = document.getElementById("burs");
-    const toplamBursSonuc = document.getElementById("toplamBursSonuc");
-    const totalSonucu = document.getElementById("toplamSonuc");
-    const donem1Sonuc = document.getElementById("donem1Sonuc");
-    const donem2Sonuc = document.getElementById("donem2Sonuc");
-    const oranKutusu = document.getElementById("uygulananOranKutusu");
+    const fakulteAnahtari = document.getElementById("fakulte").value;
+    const bolumIndexi = document.getElementById("bolum").value;
+    const bursDegeri = document.getElementById("burs").value;
 
-    if (!f_key || b_index === "" || !bursSelect || bursSelect.value === "") {
+    if (!fakulteAnahtari || bolumIndexi === "" || bursDegeri === "") {
         sifirlaSonuc();
         return;
     }
 
-    const secilenBolum = sistemVeritabanı[f_key].bolumler[b_index];
-    const tabanUcret = secilenBolum.ucret;
-    const girisBursu = parseFloat(bursSelect.value);
+    const secilenBolum = sistemVeritabani[fakulteAnahtari].bolumler[Number(bolumIndexi)];
+    const yksBursOrani = Number(bursDegeri);
+    const bazUcretler = donemBazUcretleriniBul(secilenBolum);
 
-    if (girisBursu === 100) {
-        toplamBursSonuc.innerText = "%100";
-        totalSonucu.innerText = "0 TL";
-        donem1Sonuc.innerText = "0 TL";
-        donem2Sonuc.innerText = "0 TL";
-        oranKutusu.innerHTML = "Uygulanan Kurumsal İndirim Oranı: %100 (Tam Burs)";
-        return;
-    }
+    const yilaBagliIndirimOrani = digerYilIndirimOrani(fakulteAnahtari);
 
-    let ekIndirimlerToplami = 0;
-    const checkboxIds = ["ind_tercih", "ind_personel", "ind_engelli", "ind_kardes", "ind_olimpiyat", "ind_sporcu"];
-    
-    checkboxIds.forEach(id => {
-        if (document.getElementById(id).checked) {
-            ekIndirimlerToplami += parseFloat(document.getElementById(id).value);
+    const secilenToplamOran = yksBursOrani === 100
+        ? 100
+        : yksBursOrani + secilenEkIndirimToplami() + yilaBagliIndirimOrani;
+
+    const uygulananOran = yksBursOrani === 100
+        ? 100
+        : Math.min(secilenToplamOran, 75);
+
+    const odemeCarpani = 1 - uygulananOran / 100;
+    const guzUcreti = bazUcretler.guz * odemeCarpani;
+    const baharUcreti = bazUcretler.bahar * odemeCarpani;
+    const yillikNetUcret = guzUcreti + baharUcreti;
+
+    document.getElementById("toplamBursSonuc").innerText = `%${uygulananOran}`;
+    document.getElementById("tabanUcretSonuc").innerText = paraYaz(bazUcretler.yillik);
+    document.getElementById("toplamSonuc").innerText = paraYaz(yillikNetUcret);
+    document.getElementById("donem1Sonuc").innerText = paraYaz(guzUcreti);
+    document.getElementById("donem2Sonuc").innerText = paraYaz(baharUcreti);
+
+    let aciklama = `${bazUcretler.aciklama}. YKS kontenjan bursu: %${yksBursOrani}.`;
+
+    const kayitYiliDisiMi = document.getElementById("ogrenimYili").value === "diger";
+    const yilIndirimBilgisi = programTuruIndirimBilgisi(fakulteAnahtari);
+
+    if (yksBursOrani === 100) {
+        aciklama += " Tam burs nedeniyle ek indirimler ayrıca uygulanmamıştır.";
+    } else {
+        const ekIndirim = secilenEkIndirimToplami();
+        aciklama += ` Seçilen tercih/kurumsal indirimler: %${ekIndirim}.`;
+
+        if (kayitYiliDisiMi) {
+            aciklama += ` Kayıt yılı dışındaki yıllar indirimi (${yilIndirimBilgisi.tur}): %${yilaBagliIndirimOrani}.`;
+        } else {
+            aciklama += " Kayıt yılında yıllara bağlı ek indirim uygulanmaz.";
         }
-    });
 
-    let kurumsalIndirimOrani = girisBursu + ekIndirimlerToplami;
-    let limitUyarisi = "";
-
-    if (kurumsalIndirimOrani > 75) {
-        kurumsalIndirimOrani = 75;
-        limitUyarisi = " <span class='oran-uyari'>(Yönerge gereği %75 üst sınıra ulaşıldı!)</span>";
+        if (secilenToplamOran > 75) {
+            aciklama += ' <span class="oran-uyari">Toplam oran %75 üst sınırına çekilmiştir.</span>';
+        }
     }
 
-    let dönem1_Ucreti = (tabanUcret / 2) * (1 - (kurumsalIndirimOrani / 100));
-    let dönem2_Ucreti = (tabanUcret / 2) * (1 - (kurumsalIndirimOrani / 100));
-
-    const pesinOdemeVarMi = document.getElementById("pesin_odeme").checked;
-    if (pesinOdemeVarMi) {
-        dönem2_Ucreti = dönem2_Ucreti * 0.95;
-        limitUyarisi += " <span style='color:var(--accent-color); font-weight:bold;'>(+%5 Peşin İndirimi)</span>";
-    }
-
-    const netYillikUcret = dönem1_Ucreti + dönem2_Ucreti;
-
-    toplamBursSonuc.innerText = `%${kurumsalIndirimOrani}`;
-    totalSonucu.innerText = netYillikUcret.toLocaleString('tr-TR') + " TL";
-    donem1Sonuc.innerText = dönem1_Ucreti.toLocaleString('tr-TR') + " TL";
-    donem2Sonuc.innerText = dönem2_Ucreti.toLocaleString('tr-TR') + " TL";
-    oranKutusu.innerHTML = `Uygulanan Kurumsal İndirim: %${kurumsalIndirimOrani}${limitUyarisi}`;
+    document.getElementById("uygulananOranKutusu").innerHTML = aciklama;
 }
 
-// Sayfa ilk yüklendiğinde sanal Excel okuma motorunu çalıştırıyoruz
-window.onload = excelVerisiniOku;
+window.addEventListener("DOMContentLoaded", excelVerisiniOku);
 </script>
 
 </body>
